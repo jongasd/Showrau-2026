@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎭 SHOWRAU 2026 – Controle de Som | SESI SALTO</title>
+  <title>🎭 SHOWRAU 2026 – Controle de Som 3°B | SESI SALTO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    /* Inline critical hint for first render */
-    body { font-family: 'Inter', system-ui, sans-serif; }
-  </style>
 </head>
 <body>
   <!-- ========== HEADER ========== -->
@@ -19,35 +15,33 @@
     <div class="header-content">
       <div class="header-title">
         <h1>🎭 SHOWRAU 2026</h1>
-        <span class="subtitle">SESI SALTO – Controle de Som & Roteiro</span>
+        <span class="subtitle">SESI SALTO · Roteiro 3° EM</span>
       </div>
-      <nav class="nav-tabs" aria-label="Navegação principal">
-        <button class="nav-tab active" data-tab="roteiro" id="tab-roteiro">🎭 Roteiro Teatral</button>
-        <button class="nav-tab" data-tab="apresentacoes" id="tab-apresentacoes">🎤 Apresentações (Fora do Roteiro)</button>
-      </nav>
       <div class="header-controls">
+        <button class="btn btn-jump" id="btn-jump-pres" title="Ir direto para as Apresentações">🎤 Apresentações</button>
         <div class="status-bar">
           <div class="status-item">
-            <span class="status-label">Cue:</span>
+            <span class="status-label">Cue</span>
             <span class="status-value" id="status-cue-counter">1 / 0</span>
           </div>
+          <div class="status-divider"></div>
           <div class="status-item">
-            <span class="status-label">Status:</span>
+            <span class="status-label">Status</span>
             <span class="status-value waiting" id="status-state">Aguardando</span>
           </div>
         </div>
-        <button class="btn btn-reset" id="btn-reset" title="Resetar tudo (R)">🔄 Reset</button>
+        <button class="btn btn-reset" id="btn-reset" title="Resetar ao início (R)">🔄 Reset</button>
       </div>
     </div>
   </header>
 
-  <!-- ========== MAIN CONTAINER ========== -->
+  <!-- ========== MAIN CONTAINER (UNIFIED ROTEIRO + APRESENTAÇÕES) ========== -->
   <div class="main-container" id="view-roteiro">
 
-    <!-- ===== ROTEIRO PANEL (LEFT) ===== -->
-    <div class="roteiro-panel" id="roteiro-container">
+    <!-- ===== ROTEIRO & APRESENTAÇÕES PANEL (LEFT) ===== -->
+    <main class="roteiro-panel" id="roteiro-container">
       <!-- Rendered by JS -->
-    </div>
+    </main>
 
     <!-- ===== SOUND CONTROL PANEL (RIGHT) ===== -->
     <aside class="sound-panel" id="sound-panel">
@@ -61,7 +55,9 @@
         <!-- Audio Controls -->
         <div class="audio-controls">
           <button id="btn-prev" title="Cue anterior (←)">⏮</button>
-          <button id="btn-fade" class="btn-fade" title="Fade Out gradual (F)">🔉</button>
+          <button id="btn-pause" class="btn-pause" title="Tocar / Pausar / Retomar (P)">▶</button>
+          <button id="btn-fade-in" class="btn-fade-in" title="Tocar com Fade In gradual (I)">📈</button>
+          <button id="btn-fade" class="btn-fade" title="Fade Out gradual (F)">📉</button>
           <button id="btn-stop" class="btn-stop" title="Parar imediato (Esc)">⏹</button>
           <button id="btn-next" title="Próxima cue (→)">⏭</button>
         </div>
@@ -86,37 +82,26 @@
       </div>
 
       <!-- Cue List -->
-      <h3>Lista de Cues</h3>
+      <div class="panel-section-title">Lista de Cues</div>
       <div class="cue-list" id="cue-list-container">
         <!-- Rendered by JS -->
       </div>
 
       <!-- Keyboard Shortcuts -->
-      <div style="margin-top:24px; padding:14px; background:var(--bg-card); border-radius:var(--radius); font-size:0.8rem;">
-        <h3 style="margin-bottom:10px;">⌨️ Atalhos</h3>
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;color:var(--text-secondary);">
-          <kbd style="padding:2px 8px;background:var(--bg-highlight);border-radius:4px;font-size:0.75rem;text-align:center;">ESPAÇO</kbd>
-          <span>Tocar / Cortar cue</span>
-          <kbd style="padding:2px 8px;background:var(--bg-highlight);border-radius:4px;font-size:0.75rem;text-align:center;">F</kbd>
-          <span>Fade out gradual</span>
-          <kbd style="padding:2px 8px;background:var(--bg-highlight);border-radius:4px;font-size:0.75rem;text-align:center;">ESC</kbd>
-          <span>Parar imediato</span>
-          <kbd style="padding:2px 8px;background:var(--bg-highlight);border-radius:4px;font-size:0.75rem;text-align:center;">←</kbd>
-          <span>Cue anterior</span>
-          <kbd style="padding:2px 8px;background:var(--bg-highlight);border-radius:4px;font-size:0.75rem;text-align:center;">→</kbd>
-          <span>Próxima cue</span>
-          <kbd style="padding:2px 8px;background:var(--bg-highlight);border-radius:4px;font-size:0.75rem;text-align:center;">R</kbd>
-          <span>Resetar tudo</span>
+      <div class="shortcuts-card">
+        <div class="panel-section-title">⌨️ Atalhos</div>
+        <div class="shortcuts-grid">
+          <kbd>ESPAÇO</kbd><span>Tocar / Cortar cue</span>
+          <kbd>P</kbd><span>Pausar / Retomar</span>
+          <kbd>I</kbd><span>Tocar com Fade In</span>
+          <kbd>F</kbd><span>Fade Out gradual</span>
+          <kbd>ESC</kbd><span>Parar imediato</span>
+          <kbd>← / →</kbd><span>Anterior / Pular</span>
+          <kbd>R</kbd><span>Resetar tudo</span>
         </div>
+        <button class="btn btn-reset btn-restore-all" id="btn-restore-defaults" title="Restaurar sons e roteiro padrão (desfaz trocas, adições e remoções)">↺ Restaurar sons padrão</button>
       </div>
     </aside>
-  </div>
-
-  <!-- ========== PRESENTATIONS CONTAINER (SEPARATED) ========== -->
-  <div class="presentations-panel hidden" id="view-apresentacoes">
-    <div id="presentations-container">
-      <!-- Rendered by JS -->
-    </div>
   </div>
 
   <!-- ========== SPACEBAR HINT (FIXED) ========== -->
