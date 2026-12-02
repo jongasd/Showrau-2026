@@ -282,18 +282,16 @@ const SHOW_DATA = {
         { type: 'dialogue', character: 'GABRIEL', text: 'Claro que não, estamos na atualidade! Acho que a máquina do tempo está precisando de manutenção... ou de um técnico que saiba o que está fazendo!' },
         { type: 'dialogue', character: 'VALLE', text: 'Ótimo! Mais uma década, mais confusão e eu ainda nem recebi hora extra por isso!' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Bom, já que não temos escolha, vamos chamar eles. Pelo menos não vou passar vergonha sozinho!' },
-        { type: 'direction', text: 'PARTE 2 TEATRO — Toca uma música de 2010/2015.' },
-        { type: 'cue', cueIndex: 0 },
+        { type: 'direction', text: 'PARTE 2 TEATRO' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Ufa, descansei, acho que já dá pra voltarmos aos testes, não?' },
         { type: 'dialogue', character: 'VALLE', text: 'E se a gente ajustasse a máquina pra tipo... 2015?' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Vamos tentar? O que será que aconteceu neste ano?' },
+        { type: 'cue', cueIndex: 0 },
         { type: 'cue', cueIndex: 1 },
-        { type: 'cue', cueIndex: 2 },
-        { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE + SOM: SINAL/SIRENE DA ESCOLA.' },
+        { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / TIME MACHINE + SOM: SINAL/SIRENE DA ESCOLA.' },
       ],
       cues: [
-        { id: 'cue-c8-retorno', label: 'MÚSICA 2010/2015 (RETORNO)', file: 'audio/08-show-das-poderosas.mp3', description: 'Anitta – Show das Poderosas (reaproveitado)', reused: true },
-        { id: 'cue-c8-bipe', label: 'MACHINE SOUND (BIPE)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Máquina fazendo bipe (reaproveitado)', reused: true, optional: true, optionalHint: 'Opcional se já tocou na cena anterior. → para pular.' },
+        { id: 'cue-c8-bipe', label: 'TIME MACHINE SOUND', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição da máquina do tempo (reaproveitado)', reused: true, optional: true, optionalHint: 'Opcional se já tocou na cena anterior. → para pular.' },
         { id: 'cue-c8-sirene', label: 'SINAL / SIRENE DA ESCOLA', file: 'audio/15-sirene-escolar.mp3', description: 'Sinal/sirene da escola' },
       ]
     },
@@ -323,8 +321,8 @@ const SHOW_DATA = {
         { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE.' },
       ],
       cues: [
-        { id: 'cue-carrossel', label: 'MÚSICA NOVELA CARROSSEL', file: '', description: 'Música da novela Carrossel (clique em 📂 Adicionar para carregar o MP3)', missing: true },
-        { id: 'cue-trans-2015-2020', label: 'MACHINE SOUND (2015→2020)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição: máquina fazendo bipe para 2020 (reaproveitado)', reused: true },
+        { id: 'cue-carrossel', label: 'ABERTURA CARROSSEL', file: 'audio/16-abertura-carrossel.mp3', description: 'Abertura da novela Carrossel' },
+        { id: 'cue-trans-2015-2020', label: 'TIME MACHINE SOUND (2015→2020)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição da máquina do tempo para 2020 (reaproveitado)', reused: true },
       ]
     },
 
@@ -477,7 +475,7 @@ function escapeHtml(str) {
 }
 
 // ========== PERSISTENCE (localStorage + IndexedDB) ==========
-const STORAGE_KEY = 'showrau2026_3em_edits_v4';
+const STORAGE_KEY = 'showrau2026_3em_edits_v5';
 const IDB_NAME = 'showrau2026_audio_db';
 const IDB_STORE = 'files';
 
