@@ -242,11 +242,26 @@ const SHOW_DATA = {
       meta: 'Show do Milhão (10 min) e Qual é a música? (10 min)',
       description: 'Momento de gincanas e brincadeiras com o público.',
       lines: [
+        { type: 'direction', text: 'Gincana 1: Show do Milhão (10 minutos).' },
         { type: 'cue', cueIndex: 0 },
-        { type: 'direction', text: 'Gincanas: Show do Milhão (10 minutos) e Qual é a música? (10 minutos).' },
+        { type: 'cue', cueIndex: 1 },
+        { type: 'direction', text: 'Gincana 2: Qual é a música? (10 minutos) — trechos prontos:' },
+        { type: 'cue', cueIndex: 2 },
+        { type: 'cue', cueIndex: 3 },
+        { type: 'cue', cueIndex: 4 },
+        { type: 'cue', cueIndex: 5 },
+        { type: 'cue', cueIndex: 6 },
+        { type: 'cue', cueIndex: 7 },
       ],
       cues: [
-        { id: 'cue-gincanas', label: 'MÚSICA ANIMADA PARA GINCANAS', file: '', description: 'Música animada para gincanas (opcional — clique em 📂 Adicionar se desejar)', optional: true, missing: true },
+        { id: 'cue-show-milhao-abertura', label: 'SHOW DO MILHÃO – TEMA DE ABERTURA', file: 'audio/gincana-show-do-milhao-abertura.mp3', description: 'Tema de abertura completo do Show do Milhão' },
+        { id: 'cue-show-milhao-perguntas', label: 'SHOW DO MILHÃO – SELEÇÃO DE PERGUNTAS', file: 'audio/gincana-show-do-milhao-perguntas.mp3', description: 'Trilha de seleção de perguntas (Show do Milhão)' },
+        { id: 'cue-gincana-1', label: 'GINCANA 1 – MAMONAS ASSASSINAS', file: 'audio/gincana-01-mamonas-assassinas.mp3', description: 'Trecho 1 – Qual é a música?' },
+        { id: 'cue-gincana-2', label: 'GINCANA 2 – QUERO SER FELIZ TAMBÉM', file: 'audio/gincana-02-quero-ser-feliz-tambem.mp3', description: 'Trecho 2 – Qual é a música?' },
+        { id: 'cue-gincana-3', label: 'GINCANA 3 – AINDA GOSTO DELA', file: 'audio/gincana-03-ainda-gosto-dela.mp3', description: 'Trecho 3 – Qual é a música?' },
+        { id: 'cue-gincana-4', label: 'GINCANA 4 – VOCÊ CHEGOU', file: 'audio/gincana-04-voce-chegou.mp3', description: 'Trecho 4 – Qual é a música?' },
+        { id: 'cue-gincana-5', label: 'GINCANA 5 – SHOW DAS PODEROSAS', file: 'audio/gincana-05-show-das-poderosas.mp3', description: 'Trecho 5 – Qual é a música?' },
+        { id: 'cue-gincana-6', label: 'GINCANA 6 – ZÓIO DE LULA', file: 'audio/gincana-06-zoio-de-lula.mp3', description: 'Trecho 6 – Qual é a música?' },
       ]
     },
 
@@ -453,7 +468,7 @@ const SHOW_DATA = {
         { id: 'p-20', turma: '3° B', name: 'Gabi e Rafifa – Cantar (Linha do Equador)', type: 'Canto', duration: '', file: 'audio/apres-gabi-rafifa-linha-do-equador.mp3', needs: 'Microfone' },
         { id: 'p-21', turma: '3° B', name: 'Ricardo, Miguel, Monteiro, Fernando, Pedro, Eduardo, José e Rafael T. – Poema', type: 'Poema', duration: '5 min', file: '', needs: 'Microfone' },
         { id: 'p-22', turma: '3° B', name: 'Siméia e Letícia – Qual é a música? (5 músicas)', type: 'Jogo Musical', duration: '10 min', file: '', needs: '1 mesa e 6 cadeiras' },
-        { id: 'p-23', turma: '3° B', name: 'João Miguel – Dança', type: 'Dança', duration: '5 min', file: 'audio/apres-joao-miguel-danca.mp3', needs: '' },
+        { id: 'p-23', turma: '3° B', name: 'João Miguel – Dança (Worlds 2026 K/DA)', type: 'Dança', duration: '5 min', file: 'audio/apres-joao-miguel-danca.mp3', needs: '' },
         { id: 'p-24', turma: '3° B', name: 'Paula – Carta Aberta', type: 'Carta Aberta', duration: '3 min', file: '', needs: 'Microfone' },
         { id: 'p-25', turma: '3° B', name: 'Sola – Poema', type: 'Poema', duration: '3 min', file: '', needs: '' },
         { id: 'p-26', turma: '3° B', name: 'Apresentação de turma – Aquarela', type: 'Karaokê', duration: '', file: 'audio/17-aquarela-karaoke.mp3', needs: 'Karaokê' },
@@ -475,7 +490,7 @@ function escapeHtml(str) {
 }
 
 // ========== PERSISTENCE (localStorage + IndexedDB) ==========
-const STORAGE_KEY = 'showrau2026_3em_edits_v5';
+const STORAGE_KEY = 'showrau2026_3em_edits_v7';
 const IDB_NAME = 'showrau2026_audio_db';
 const IDB_STORE = 'files';
 
