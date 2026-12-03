@@ -422,7 +422,7 @@ const SHOW_DATA = {
         { type: 'direction', text: 'ANA GATTI: Enquanto os alunos estão congelados, dois alunos entram e colocam a lousa na sala; ela escreve: 03/12/2026 “Bom dia! / Hoje: É o último dia de aula no SESI”.' },
       ],
       cues: [
-        { id: 'cue-aquarela', label: 'AQUARELA – KARAOKÊ (3°B)', file: 'audio/17-aquarela-karaoke.mp3', description: 'Toquinho – Aquarela (Karaokê 3°B)' },
+        { id: 'cue-aquarela', label: 'AQUARELA – 3°B', file: 'audio/17-aquarela-3b.mp3', description: 'Aquarela – 3°B (nova versão)' },
         { id: 'cue-tempo-perdido', label: 'TEMPO PERDIDO – KARAOKÊ (3°A)', file: 'audio/18-tempo-perdido-karaoke.mp3', description: 'Legião Urbana – Tempo Perdido (Karaokê 3°A)' },
         { id: 'cue-challenge-faded', label: 'TERCEIRÕES CHALLENGE – FADED', file: 'audio/19-challenge-faded.mp3', description: 'Alan Walker – Faded (Terceirões Challenge)' },
       ]
@@ -436,6 +436,7 @@ const SHOW_DATA = {
       turma: 'ORDEM DAS APRESENTAÇÕES',
       items: [
         { id: 'p-1', turma: '9° A', name: 'Marília (Tocar) & Alice de Araújo (Bateria) – Zombie', type: 'Música', duration: '', file: '', needs: 'Bateria, microfone c/ pedestal, 2 cadeiras, violão da Helo, amplificador' },
+        { id: 'p-1b', turma: '9° B', name: 'Cosplay (Mortal Kombat – Techno Syndrome)', type: 'Cosplay', duration: '', file: 'audio/apres-9b-cosplay-mortal-kombat.mp3', needs: '' },
         { id: 'p-2', turma: 'PROF.', name: 'Nilceia – Poesia', type: 'Poesia', duration: '', file: '', needs: 'Impressão e microfone' },
         { id: 'p-3', turma: 'PROF.', name: 'Marlon, Felipe e Gabi – Tocar (Nutshell)', type: 'Música', duration: '', file: '', needs: 'Violão elétrico e microfone' },
         { id: 'p-4', turma: '1° A', name: 'Gabriel + Dennys + Clemilson e GabX (3°A) – Violão (Laranjeiras)', type: 'Música', duration: '', file: '', needs: 'Teclado, violões do Gabriel e Dennys, 2 amplificadores, microfone' },
@@ -460,7 +461,7 @@ const SHOW_DATA = {
         { id: 'p-23', turma: '3° B', name: 'João Miguel – Dança', type: 'Dança', duration: '5 min', file: 'audio/apres-joao-miguel-danca.mp3', needs: '' },
         { id: 'p-24', turma: '3° B', name: 'Paula – Carta Aberta', type: 'Carta Aberta', duration: '3 min', file: '', needs: 'Microfone' },
         { id: 'p-25', turma: '3° B', name: 'Sola – Poema', type: 'Poema', duration: '3 min', file: '', needs: '' },
-        { id: 'p-26', turma: '3° B', name: 'Apresentação de turma – Aquarela', type: 'Karaokê', duration: '', file: 'audio/17-aquarela-karaoke.mp3', needs: 'Karaokê' },
+        { id: 'p-26', turma: '3° B', name: 'Apresentação de turma – Aquarela', type: 'Música', duration: '', file: 'audio/17-aquarela-3b.mp3', needs: 'Karaokê' },
         { id: 'p-27', turma: '3° A', name: 'Apresentação de turma – Tempo Perdido', type: 'Karaokê', duration: '', file: 'audio/18-tempo-perdido-karaoke.mp3', needs: 'Karaokê' },
         { id: 'p-28', turma: 'TERCEIRÕES', name: 'Terceirões Challenge – Faded (Alan Walker)', type: 'Desafio', duration: '', file: 'audio/19-challenge-faded.mp3', needs: '64 cadeiras, lousa' },
       ]
