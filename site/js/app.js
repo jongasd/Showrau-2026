@@ -22,15 +22,11 @@ const SHOW_DATA = {
       meta: 'Apresentadora: Ana Katy | Narrador(a): Gatti',
       description: 'Boas-vindas com Ana Katy e narração de abertura do Gatti apresentando a viagem no tempo com o tema Nostalgia.',
       lines: [
-        { type: 'cue', cueIndex: 0 },
-        { type: 'direction', text: 'Música de máquina e tecnologia de fundo, bem baixa, vai aumentando aos poucos.' },
         { type: 'dialogue', character: 'ANA KATY (APRESENTADORA)', text: 'Bom dia a todos! Hoje não é uma manhã qualquer: este é o último ato do 3º ano do Ensino Médio. Depois de tantas provas, trabalhos e histórias pelos corredores, chegou a hora de fechar esse ciclo do jeito que a gente mais gosta. O tema do nosso Showrau é Nostalgia, porque hoje vamos ligar nossa máquina do tempo particular. Teremos um teatro de abertura cheio de memórias e, na sequência, apresentações incríveis dos colegas da escola mostrando que aqui tem muito talento escondido. Sintam-se em casa e aproveitem cada segundo!' },
         { type: 'dialogue', character: 'GATTI (NARRADOR)', text: 'Era uma vez dois cientistas que juravam ter criado a maior invenção da história: uma máquina do tempo capaz de cruzar décadas em segundos! O único detalhe é que eles esqueceram o manual de instruções! Entre fios soltos, faíscas e circuitos sobrecarregados, cada salto temporal virou uma mistura de genialidade e pura confusão.' },
         { type: 'dialogue', character: 'GATTI (NARRADOR)', text: 'Essa invenção já alterou o curso de muita história e criou momentos absolutamente inesquecíveis. Hoje, vocês são os passageiros oficiais dessa expedição: vamos viajar pelos anos 90, cruzar os anos 2000, matar a saudade dos anos 2010 e aterrissar direto no presente. Ajustem os relógios, liguem os botões e boa viagem!' },
       ],
-      cues: [
-        { id: 'cue-abertura', label: 'ABERTURA – MÁQUINA E TECNOLOGIA', file: 'audio/01-abertura-maquina-tecnologia.mp3', description: 'Música de máquina e tecnologia de fundo (começa baixa e vai aumentando)', fadeIn: true, fadeOut: true, defaultVolume: 0.25 },
-      ]
+      cues: []
     },
 
     // ============ CENA 2 – O EXPERIMENTO DO FUTURO ============
@@ -41,7 +37,8 @@ const SHOW_DATA = {
       meta: 'Roteiro: 3–5 min | Personagens: Gabriel e Valle',
       description: 'Gabriel e Valle entram em cena discutindo sobre o funcionamento da máquina do tempo até causar uma falha.',
       lines: [
-        { type: 'direction', text: 'Valle está mexendo nos controles da máquina do tempo. Gabriel entra apressado, passando pelo público, segurando algumas anotações.' },
+        { type: 'cue', cueIndex: 0 },
+        { type: 'direction', text: '1° SOM — Música de máquina e tecnologia tocada no começo da Cena 2. Valle está mexendo nos controles da máquina do tempo. Gabriel entra apressado, passando pelo público, segurando algumas anotações.' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Valle! Você está mexendo nisso de novo?!' },
         { type: 'dialogue', character: 'VALLE', text: 'Estou tentando fazer essa máquina funcionar, Gabriel. Diferente de algumas pessoas, eu realmente trabalho!' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Trabalha? Você está há semanas dizendo que vai fazer isso funcionar e até agora nada!' },
@@ -55,18 +52,19 @@ const SHOW_DATA = {
         { type: 'direction', text: 'Valle se aproxima da máquina e começa a mexer nos controles.' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Valle, espera! Você nem sabe como ligar essa coisa!' },
         { type: 'dialogue', character: 'VALLE', text: 'Claro que sei. Três botões aqui, alguns ajustes ali... O que poderia dar de tão errado?' },
-        { type: 'cue', cueIndex: 0 },
-        { type: 'direction', text: 'Valle aperta um botão. A máquina começa a emitir sons estranhos.' },
+        { type: 'cue', cueIndex: 1 },
+        { type: 'direction', text: 'Valle aperta um botão — SOM DE EXPLOSÃO. A máquina começa a emitir sons estranhos.' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Isso! Isso que poderia dar errado!' },
         { type: 'dialogue', character: 'VALLE', text: 'Você vai ficar apontando o que eu fiz ou vai ajudar a resolver?' },
         { type: 'dialogue', character: 'GABRIEL', text: 'E tem jeito de resolver essa coisa?' },
         { type: 'direction', text: 'As luzes começam a piscar. Alarmes são acionados.' },
-        { type: 'cue', cueIndex: 1 },
-        { type: 'direction', text: 'VOZ DA MÁQUINA: BZZZT... ATENÇÃO! ERRO NO SISTEMA! CONFUSÃO TEMPORAL INICIADA! Som de explosão; luzes apagam e entram os personagens dos anos 90.' },
+        { type: 'cue', cueIndex: 2 },
+        { type: 'direction', text: '3° SOM — ALARM + IA: BZZZT... ATENÇÃO! ERRO NO SISTEMA! CONFUSÃO TEMPORAL INICIADA! Luzes apagam e entram os personagens dos anos 90.' },
       ],
       cues: [
-        { id: 'cue-buttons', label: 'BUTTONS + MACHINE SOUND', file: 'audio/02-buttons-machine.mp3', description: 'Botões + máquina ligando com falha' },
-        { id: 'cue-explosao', label: 'EXPLOSÃO + ALARM + IA', file: 'audio/03-explosao-alarm-ia.mp3', description: 'Alarmes + voz robotizada da máquina + explosão' },
+        { id: 'cue-abertura', label: '1° SOM – MACHINE SOUND + TECHNOLOGY', file: 'audio/01-abertura-maquina-tecnologia.mp3', description: 'Início da Cena 2: máquina e tecnologia (volume baixo programado)', defaultVolume: 0.25 },
+        { id: 'cue-explosion', label: '2° SOM – EXPLOSION', file: 'audio/02-explosion.mp3', description: 'Explosão quando Valle aperta o botão' },
+        { id: 'cue-alarm-ia', label: '3° SOM – ALARM + IA', file: 'audio/03-alarm-ia.mp3', description: 'Alarme + voz robotizada da máquina' },
       ]
     },
 
@@ -108,14 +106,16 @@ const SHOW_DATA = {
         { type: 'dialogue', character: 'JOÃO MARCUS', text: 'Nesse caso, nem precisa discutir. Raimundos ganha!' },
         { type: 'dialogue', character: 'DUTRA', text: 'Sonha!' },
         { type: 'dialogue', character: 'AGATHA', text: 'Ei, fora de assunto, mas alguém tem uma ficha? Vamos fazer um trote naquele orelhão ali!' },
+        { type: 'cue', cueIndex: 2 },
         { type: 'direction', text: 'Nessa hora, Valle dá um tapa fraco na Máquina, fazendo todos congelarem.' },
         { type: 'dialogue', character: 'VALLE', text: 'Ooo coisa chata, muda o disco aí.' },
-        { type: 'cue', cueIndex: 2 },
+        { type: 'cue', cueIndex: 3 },
         { type: 'direction', text: 'BARULHO DA MÁQUINA — transição para os anos 2000.' },
       ],
       cues: [
-        { id: 'cue-90-musica', label: 'MÚSICA ANOS 90 (FUNDO)', file: 'audio/04-proibida-pra-mim.mp3', description: 'Charlie Brown Jr. – Proibida pra Mim (entrada dos anos 90)', fadeIn: true, fadeOut: true },
+        { id: 'cue-90-musica', label: 'MÚSICA ANOS 90 (FUNDO)', file: 'audio/04-proibida-pra-mim.mp3', description: 'Charlie Brown Jr. – Proibida pra Mim (entrada dos anos 90)' },
         { id: 'cue-90-risadas', label: 'RISADAS', file: 'audio/05-risadas.mp3', description: 'Risadas – usar só se ninguém rir', optional: true, optionalHint: 'Usar só se ninguém rir. → para pular.' },
+        { id: 'cue-90-telefone', label: 'SOM DE TELEFONE (ORELHÃO)', file: 'audio/05.1-som-telefone-orelhao.mp3', description: 'Efeito sonoro de telefone / orelhão após a fala da Agatha' },
         { id: 'cue-90-transicao', label: 'MACHINE SOUND (90→2000)', file: 'audio/07-machine-sound-transicao.mp3', description: 'Transição: máquina do tempo para anos 2000 (reaproveitado)', reused: true },
       ]
     },
@@ -160,7 +160,7 @@ const SHOW_DATA = {
         { type: 'direction', text: 'BARULHO DE MÁQUINA / TROCA DE DÉCADA.' },
       ],
       cues: [
-        { id: 'cue-2000-musica', label: 'MÚSICA ANOS 2000 (FUNDO)', file: 'audio/06-dias-melhores.mp3', description: 'Jota Quest – Dias Melhores (entrada dos anos 2000)', fadeIn: true, fadeOut: true },
+        { id: 'cue-2000-musica', label: 'MÚSICA ANOS 2000 (FUNDO)', file: 'audio/06-dias-melhores.mp3', description: 'Jota Quest – Dias Melhores (entrada dos anos 2000)' },
         { id: 'cue-2000-transicao', label: 'MACHINE SOUND (2000→2010)', file: 'audio/07-machine-sound-transicao.mp3', description: 'Transição: máquina do tempo para anos 2010' },
       ]
     },
@@ -224,12 +224,12 @@ const SHOW_DATA = {
         { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE.' },
       ],
       cues: [
-        { id: 'cue-11', label: 'SHOW DAS PODEROSAS (ANITTA)', file: 'audio/08-show-das-poderosas.mp3', description: 'Anitta – Show das Poderosas (abaixa gradualmente ao cortar)', fadeIn: true, fadeOut: true },
-        { id: 'cue-12', label: 'PASSINHO DO VOLANTE', file: 'audio/09-passinho-do-volante.mp3', description: 'Passinho do Volante — ah leleke leke leke', fadeOut: true },
-        { id: 'cue-13', label: 'AURA (GESTO 67)', file: 'audio/10-aura.mp3', description: 'Som de Aura (gesto do 67)', fadeOut: true, optional: true, optionalHint: 'Opcional para o gesto do 67. → para pular.' },
+        { id: 'cue-11', label: 'SHOW DAS PODEROSAS (ANITTA)', file: 'audio/08-show-das-poderosas.mp3', description: 'Anitta – Show das Poderosas' },
+        { id: 'cue-12', label: 'PASSINHO DO VOLANTE', file: 'audio/09-passinho-do-volante.mp3', description: 'Passinho do Volante — ah leleke leke leke (editado)' },
+        { id: 'cue-13', label: 'AURA (GESTO 67)', file: 'audio/10-aura.mp3', description: 'Som de Aura (gesto do 67)', optional: true, optionalHint: 'Opcional para o gesto do 67. → para pular.' },
         { id: 'cue-14', label: 'WATER BOTTLE CHALLENGE', file: 'audio/11-water-bottle-challenge.mp3', description: 'Música do desafio da garrafa' },
         { id: 'cue-14-1', label: 'FAAH (FRACASSO)', file: 'audio/12-faah-fracasso.mp3', description: 'Som de fracasso – usar se ERRAR o Bottle Flip', optional: true, optionalHint: 'Usar só se ERRAR o Bottle Flip. → para pular.' },
-        { id: 'cue-15', label: 'CAMARO AMARELO', file: 'audio/13-camaro-amarelo.mp3', description: 'Munhoz & Mariano – Camaro Amarelo (saída)', fadeOut: true },
+        { id: 'cue-15', label: 'CAMARO AMARELO', file: 'audio/13-camaro-amarelo.mp3', description: 'Munhoz & Mariano – Camaro Amarelo (saída)' },
         { id: 'cue-16', label: 'MACHINE SOUND (BIPE)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição: máquina fazendo bipe' },
       ]
     },
@@ -242,11 +242,26 @@ const SHOW_DATA = {
       meta: 'Show do Milhão (10 min) e Qual é a música? (10 min)',
       description: 'Momento de gincanas e brincadeiras com o público.',
       lines: [
+        { type: 'direction', text: 'Gincana 1: Show do Milhão (10 minutos).' },
         { type: 'cue', cueIndex: 0 },
-        { type: 'direction', text: 'Gincanas: Show do Milhão (10 minutos) e Qual é a música? (10 minutos).' },
+        { type: 'cue', cueIndex: 1 },
+        { type: 'direction', text: 'Gincana 2: Qual é a música? (10 minutos) — trechos prontos:' },
+        { type: 'cue', cueIndex: 2 },
+        { type: 'cue', cueIndex: 3 },
+        { type: 'cue', cueIndex: 4 },
+        { type: 'cue', cueIndex: 5 },
+        { type: 'cue', cueIndex: 6 },
+        { type: 'cue', cueIndex: 7 },
       ],
       cues: [
-        { id: 'cue-gincanas', label: 'MÚSICA ANIMADA PARA GINCANAS', file: '', description: 'Música animada para gincanas (opcional — clique em 📂 Adicionar se desejar)', fadeOut: true, optional: true, missing: true },
+        { id: 'cue-show-milhao-abertura', label: 'SHOW DO MILHÃO – TEMA DE ABERTURA', file: 'audio/gincana-show-do-milhao-abertura.mp3', description: 'Tema de abertura completo do Show do Milhão' },
+        { id: 'cue-show-milhao-perguntas', label: 'SHOW DO MILHÃO – SELEÇÃO DE PERGUNTAS', file: 'audio/gincana-show-do-milhao-perguntas.mp3', description: 'Trilha de seleção de perguntas (Show do Milhão)' },
+        { id: 'cue-gincana-1', label: 'GINCANA 1 – MAMONAS ASSASSINAS', file: 'audio/gincana-01-mamonas-assassinas.mp3', description: 'Trecho 1 – Qual é a música?' },
+        { id: 'cue-gincana-2', label: 'GINCANA 2 – QUERO SER FELIZ TAMBÉM', file: 'audio/gincana-02-quero-ser-feliz-tambem.mp3', description: 'Trecho 2 – Qual é a música?' },
+        { id: 'cue-gincana-3', label: 'GINCANA 3 – AINDA GOSTO DELA', file: 'audio/gincana-03-ainda-gosto-dela.mp3', description: 'Trecho 3 – Qual é a música?' },
+        { id: 'cue-gincana-4', label: 'GINCANA 4 – VOCÊ CHEGOU', file: 'audio/gincana-04-voce-chegou.mp3', description: 'Trecho 4 – Qual é a música?' },
+        { id: 'cue-gincana-5', label: 'GINCANA 5 – SHOW DAS PODEROSAS', file: 'audio/gincana-05-show-das-poderosas.mp3', description: 'Trecho 5 – Qual é a música?' },
+        { id: 'cue-gincana-6', label: 'GINCANA 6 – ZÓIO DE LULA', file: 'audio/gincana-06-zoio-de-lula.mp3', description: 'Trecho 6 – Qual é a música?' },
       ]
     },
 
@@ -262,12 +277,10 @@ const SHOW_DATA = {
         { type: 'dialogue', character: 'VALLE', text: 'E se a gente ajustasse a máquina pra tipo... 2015?' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Vamos tentar? O que será que aconteceu neste ano?' },
         { type: 'cue', cueIndex: 0 },
-        { type: 'cue', cueIndex: 1 },
-        { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE + SOM: SINAL/SIRENE DA ESCOLA.' },
+        { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE.' },
       ],
       cues: [
         { id: 'cue-c7-bipe', label: 'MACHINE SOUND (BIPE)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição: máquina fazendo bipe (reaproveitado)', reused: true },
-        { id: 'cue-c7-sirene', label: 'SINAL / SIRENE DA ESCOLA', file: 'audio/15-sirene-escolar.mp3', description: 'Sinal/sirene da escola' },
       ]
     },
 
@@ -284,19 +297,17 @@ const SHOW_DATA = {
         { type: 'dialogue', character: 'GABRIEL', text: 'Claro que não, estamos na atualidade! Acho que a máquina do tempo está precisando de manutenção... ou de um técnico que saiba o que está fazendo!' },
         { type: 'dialogue', character: 'VALLE', text: 'Ótimo! Mais uma década, mais confusão e eu ainda nem recebi hora extra por isso!' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Bom, já que não temos escolha, vamos chamar eles. Pelo menos não vou passar vergonha sozinho!' },
-        { type: 'direction', text: 'PARTE 2 TEATRO — Toca uma música de 2010/2015.' },
-        { type: 'cue', cueIndex: 0 },
+        { type: 'direction', text: 'PARTE 2 TEATRO' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Ufa, descansei, acho que já dá pra voltarmos aos testes, não?' },
         { type: 'dialogue', character: 'VALLE', text: 'E se a gente ajustasse a máquina pra tipo... 2015?' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Vamos tentar? O que será que aconteceu neste ano?' },
+        { type: 'cue', cueIndex: 0 },
         { type: 'cue', cueIndex: 1 },
-        { type: 'cue', cueIndex: 2 },
-        { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE + SOM: SINAL/SIRENE DA ESCOLA.' },
+        { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / TIME MACHINE + SOM: SINAL/SIRENE DA ESCOLA.' },
       ],
       cues: [
-        { id: 'cue-c8-retorno', label: 'MÚSICA 2010/2015 (RETORNO)', file: 'audio/08-show-das-poderosas.mp3', description: 'Anitta – Show das Poderosas (reaproveitado)', fadeOut: true, reused: true },
-        { id: 'cue-c8-bipe', label: 'MACHINE SOUND (BIPE)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Máquina fazendo bipe (reaproveitado)', reused: true, optional: true, optionalHint: 'Opcional se já tocou na cena anterior. → para pular.' },
-        { id: 'cue-c8-sirene', label: 'SINAL / SIRENE DA ESCOLA', file: 'audio/15-sirene-escolar.mp3', description: 'Sinal/sirene da escola (reaproveitado)', reused: true, optional: true, optionalHint: 'Opcional se já tocou na cena anterior. → para pular.' },
+        { id: 'cue-c8-bipe', label: 'TIME MACHINE SOUND', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição da máquina do tempo (reaproveitado)', reused: true, optional: true, optionalHint: 'Opcional se já tocou na cena anterior. → para pular.' },
+        { id: 'cue-c8-sirene', label: 'SINAL / SIRENE DA ESCOLA', file: 'audio/15-sirene-escolar.mp3', description: 'Sinal/sirene da escola' },
       ]
     },
 
@@ -306,10 +317,9 @@ const SHOW_DATA = {
       number: 9,
       title: 'BLOCO 1: 2015 (INFÂNCIA)',
       meta: 'Elenco: Paula, Mônica, Luiz, Monique, Vinicius, Simeia, Miguel, Ricardo, Vicky, Enzo, Rafael T., Felipe, Sarah | Prof.: Camila Bruni',
-      description: 'Crianças entram em fila ao som de música com a professora Camila Bruni e sentam em círculo com seus brinquedos.',
+      description: 'Crianças entram em fila com a professora Camila Bruni e sentam em círculo com seus brinquedos.',
       lines: [
-        { type: 'cue', cueIndex: 0 },
-        { type: 'direction', text: 'Entram em fila ao som de música com a professora Camilla Bruni e sentam em círculo com seus brinquedos. Ela começa a contar uma história.' },
+        { type: 'direction', text: 'Entram em fila com a professora Camilla Bruni e sentam em círculo com seus brinquedos. Ela começa a contar uma história.' },
         { type: 'dialogue', character: 'CAMILA BRUNI', text: 'Era uma vez uma turma que ainda não imaginava tudo o que ia viver... Mas que hoje só quer saber de brincar!' },
         { type: 'dialogue', character: 'PAULA', text: '(Mostrando seu brinquedo) Olha o meu! Quem quer ver?' },
         { type: 'dialogue', character: 'LUIZ', text: 'Deixa-me ver, Deixa eu ver! O meu também é legal sabia!' },
@@ -319,14 +329,15 @@ const SHOW_DATA = {
         { type: 'dialogue', character: 'ENZO', text: '(Fingindo ser super-herói ou narrando a brincadeira) Atenção, pessoal! A missão de hoje é não deixar ninguém fora da roda!' },
         { type: 'direction', text: '(TODOS RIEM)' },
         { type: 'direction', text: 'Monique, Vinícius, Simeia, Ricardo, Rafael T. e Felipe reagem à história da professora e interagem com os brinquedos, trocando falas curtas de infância.' },
+        { type: 'cue', cueIndex: 0 },
         { type: 'direction', text: 'Gabriel e Valle observam de lado / toca uma música da novela Carrossel.' },
         { type: 'dialogue', character: 'GABRIEL', text: 'Acho que essa cena está muito fofinha. E se a gente tentasse ver o que acontece daqui 5 anos?' },
         { type: 'cue', cueIndex: 1 },
         { type: 'direction', text: 'MÚSICA DE TRANSIÇÃO / MÁQUINA FAZENDO BIPE.' },
       ],
       cues: [
-        { id: 'cue-infancia-musica', label: 'MÚSICA INFANTIL 2015', file: 'audio/16-musica-infantil.mp3', description: 'Música infantil para entrada das crianças (2015)', fadeIn: true, fadeOut: true },
-        { id: 'cue-trans-2015-2020', label: 'MACHINE SOUND (2015→2020)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição: máquina fazendo bipe para 2020 (reaproveitado)', reused: true },
+        { id: 'cue-carrossel', label: 'ABERTURA CARROSSEL', file: 'audio/16-abertura-carrossel.mp3', description: 'Abertura da novela Carrossel' },
+        { id: 'cue-trans-2015-2020', label: 'TIME MACHINE SOUND (2015→2020)', file: 'audio/14-machine-sound-bipe.mp3', description: 'Transição da máquina do tempo para 2020 (reaproveitado)', reused: true },
       ]
     },
 
@@ -458,7 +469,7 @@ const SHOW_DATA = {
         { id: 'p-20', turma: '3° B', name: 'Gabi e Rafifa – Cantar (Linha do Equador)', type: 'Canto', duration: '', file: 'audio/apres-gabi-rafifa-linha-do-equador.mp3', needs: 'Microfone' },
         { id: 'p-21', turma: '3° B', name: 'Ricardo, Miguel, Monteiro, Fernando, Pedro, Eduardo, José e Rafael T. – Poema', type: 'Poema', duration: '5 min', file: '', needs: 'Microfone' },
         { id: 'p-22', turma: '3° B', name: 'Siméia e Letícia – Qual é a música? (5 músicas)', type: 'Jogo Musical', duration: '10 min', file: '', needs: '1 mesa e 6 cadeiras' },
-        { id: 'p-23', turma: '3° B', name: 'João Miguel – Dança', type: 'Dança', duration: '5 min', file: 'audio/apres-joao-miguel-danca.mp3', needs: '' },
+        { id: 'p-23', turma: '3° B', name: 'João Miguel – Dança (Worlds 2026 K/DA)', type: 'Dança', duration: '5 min', file: 'audio/apres-joao-miguel-danca.mp3', needs: '' },
         { id: 'p-24', turma: '3° B', name: 'Paula – Carta Aberta', type: 'Carta Aberta', duration: '3 min', file: '', needs: 'Microfone' },
         { id: 'p-25', turma: '3° B', name: 'Sola – Poema', type: 'Poema', duration: '3 min', file: '', needs: '' },
         { id: 'p-26', turma: '3° B', name: 'Apresentação de turma – Aquarela', type: 'Música', duration: '', file: 'audio/17-aquarela-3b.mp3', needs: 'Karaokê' },
@@ -480,26 +491,27 @@ function escapeHtml(str) {
 }
 
 // ========== PERSISTENCE (localStorage + IndexedDB) ==========
-const STORAGE_KEY = 'showrau2026_3em_edits_v3';
+const STORAGE_KEY = 'showrau2026_3em_edits_v7';
 const IDB_NAME = 'showrau2026_audio_db';
 const IDB_STORE = 'files';
 
 function loadMetaEdits() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { removedCueIds: [], replacedCues: {}, customCues: {}, cueVolumes: {}, presReplaced: {}, removedPresAudioIds: [], customPresItems: [] };
+    if (!raw) return { removedCueIds: [], replacedCues: {}, customCues: {}, cueVolumes: {}, cueFades: {}, presReplaced: {}, removedPresAudioIds: [], customPresItems: [] };
     const parsed = JSON.parse(raw);
     return {
       removedCueIds: Array.isArray(parsed.removedCueIds) ? parsed.removedCueIds : [],
       replacedCues: parsed.replacedCues || {},
       customCues: parsed.customCues || {},
       cueVolumes: parsed.cueVolumes || {},
+      cueFades: parsed.cueFades || {},
       presReplaced: parsed.presReplaced || {},
       removedPresAudioIds: Array.isArray(parsed.removedPresAudioIds) ? parsed.removedPresAudioIds : [],
       customPresItems: Array.isArray(parsed.customPresItems) ? parsed.customPresItems : [],
     };
   } catch {
-    return { removedCueIds: [], replacedCues: {}, customCues: {}, cueVolumes: {}, presReplaced: {}, removedPresAudioIds: [], customPresItems: [] };
+    return { removedCueIds: [], replacedCues: {}, customCues: {}, cueVolumes: {}, cueFades: {}, presReplaced: {}, removedPresAudioIds: [], customPresItems: [] };
   }
 }
 
@@ -509,6 +521,7 @@ function saveMetaEdits() {
     const replacedCues = {};
     const customCues = {};
     const cueVolumes = {};
+    const cueFades = {};
 
     for (const scene of SHOW_DATA.scenes) {
       for (const cue of scene.cues) {
@@ -518,6 +531,9 @@ function saveMetaEdits() {
         }
         if (typeof cue.defaultVolume === 'number') {
           cueVolumes[cue.id] = cue.defaultVolume;
+        }
+        if (cue.fadeIn || cue.fadeOut) {
+          cueFades[cue.id] = { fadeIn: Boolean(cue.fadeIn), fadeOut: Boolean(cue.fadeOut) };
         }
       }
       if (scene.customCues && scene.customCues.length > 0) {
@@ -556,6 +572,7 @@ function saveMetaEdits() {
       replacedCues,
       customCues,
       cueVolumes,
+      cueFades,
       presReplaced,
       removedPresAudioIds,
       customPresItems,
@@ -765,6 +782,10 @@ async function initDataAndAudio() {
       }
       if (edits.cueVolumes && Object.prototype.hasOwnProperty.call(edits.cueVolumes, cue.id)) {
         cue.defaultVolume = edits.cueVolumes[cue.id];
+      }
+      if (edits.cueFades && edits.cueFades[cue.id]) {
+        cue.fadeIn = Boolean(edits.cueFades[cue.id].fadeIn);
+        cue.fadeOut = Boolean(edits.cueFades[cue.id].fadeOut);
       }
     }
   }
@@ -1040,6 +1061,16 @@ function buildCueMarkerElement(scene, cue) {
     </select>
   `;
 
+  const fadeSelectValue = (cue.fadeIn && cue.fadeOut) ? 'both' : (cue.fadeIn ? 'in' : (cue.fadeOut ? 'out' : 'none'));
+  const fadeSelectHtml = `
+    <select class="cue-fade-select" title="Programar Fade In / Fade Out antes de tocar">
+      <option value="none" ${fadeSelectValue === 'none' ? 'selected' : ''}>Fade: Sem</option>
+      <option value="in" ${fadeSelectValue === 'in' ? 'selected' : ''}>Fade: In</option>
+      <option value="out" ${fadeSelectValue === 'out' ? 'selected' : ''}>Fade: Out</option>
+      <option value="both" ${fadeSelectValue === 'both' ? 'selected' : ''}>Fade: In+Out</option>
+    </select>
+  `;
+
   marker.innerHTML = `
     <span class="cue-icon">🔊</span>
     <div class="cue-info">
@@ -1049,6 +1080,7 @@ function buildCueMarkerElement(scene, cue) {
     </div>
     <div class="cue-actions">
       ${volSelectHtml}
+      ${fadeSelectHtml}
       <button class="btn-cue-play" type="button" ${playDisabledAttr} title="Tocar / Pausar este som">▶</button>
       <label class="btn-cue-replace" title="Carregar ou trocar por outro arquivo de áudio do computador">
         <span>${uploadText}</span>
@@ -1058,6 +1090,19 @@ function buildCueMarkerElement(scene, cue) {
       <span class="cue-status-badge pending">Pendente</span>
     </div>
   `;
+
+  marker.querySelector('.cue-fade-select')?.addEventListener('change', (e) => {
+    e.stopPropagation();
+    const val = e.target.value;
+    cue.fadeIn = val === 'in' || val === 'both';
+    cue.fadeOut = val === 'out' || val === 'both';
+    syncCuesPreservingPosition(cue.id);
+    saveMetaEdits();
+    renderRoteiro();
+    updateUI();
+    showToast(`🎚 Fade (${cue.label}): ${e.target.options[e.target.selectedIndex].text}`, 'info');
+  });
+  marker.querySelector('.cue-fade-select')?.addEventListener('click', (e) => e.stopPropagation());
 
   marker.querySelector('.cue-vol-select')?.addEventListener('change', (e) => {
     e.stopPropagation();

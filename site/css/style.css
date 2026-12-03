@@ -1655,8 +1655,9 @@ header {
   text-overflow: ellipsis;
 }
 
-/* ========== PROGRAMMED CUE VOLUME ========== */
-.cue-vol-select {
+/* ========== PROGRAMMED CUE VOLUME & FADE ========== */
+.cue-vol-select,
+.cue-fade-select {
   padding: 4px 6px;
   border-radius: 6px;
   border: 1px solid var(--border);
@@ -1670,7 +1671,9 @@ header {
 }
 
 .cue-vol-select:hover,
-.cue-vol-select:focus {
+.cue-vol-select:focus,
+.cue-fade-select:hover,
+.cue-fade-select:focus {
   border-color: var(--info);
   color: var(--text-primary);
 }
